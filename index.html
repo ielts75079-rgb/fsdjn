@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  overflow:hidden;
+  background:black;
+  color:white;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition:opacity 1s ease;
+}
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  top:0;
+  left:0;
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  padding:20px;
+}
+
+.year{
+  position:absolute;
+  top:20px;
+  font-size:28px;
+  font-weight:bold;
+  z-index:2;
+}
+
+.floating{
+  animation: float 3s ease-in-out infinite;
+  font-size:26px;
+  max-width:80%;
+}
+
+@keyframes float{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0px);}
+}
+
+button{
+  margin-top:30px;
+  padding:10px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+}
+
+button:hover{
+  opacity:0.8;
+}
+
+.rose{
+  position:absolute;
+  top:-50px;
+  font-size:24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+#yesBtn{
+  background:#ff4d6d;
+}
+
+#noBtn{
+  background:gray;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1" style="background-image:url('https://raw.githubusercontent.com/ielts75079-rgb/tryy/9b3309ecf1ad0d1fb6d039a31ad4239d69aac1ee/524516637_17911873506173585_5040160680765112091_n.webp
+')">
+<div class="overlay"></div>
+<div class="year">2022</div>
+<div class="content">
+<div class="floating">The day I didn’t know my life was about to change.</div>
+<button onclick="nextPage(1)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2" style="background-image:url('https://raw.githubusercontent.com/ielts75079-rgb/tryy/9b3309ecf1ad0d1fb6d039a31ad4239d69aac1ee/562551148_17849450193570944_3530105530695856881_n.webp')">
+<div class="overlay"></div>
+<div class="year">2023</div>
+<div class="content">
+<div class="floating">You smiled… and suddenly everything felt lighter.</div>
+<button onclick="nextPage(2)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3" style="background-image:url('https://raw.githubusercontent.com/ielts75079-rgb/tryy/9b3309ecf1ad0d1fb6d039a31ad4239d69aac1ee/WhatsApp%20Image%202026-02-09%20at%2014.03.20.jpeg')">
+<div class="overlay"></div>
+<div class="year">2024</div>
+<div class="content">
+<div class="floating">From strangers to partners in crime 😌</div>
+<button onclick="nextPage(3)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4" style="background-image:url('image4.jpg')">
+<div class="overlay"></div>
+<div class="year">2024</div>
+<div class="content">
+<div class="floating">When everything felt heavy, you felt like home.</div>
+<button onclick="nextPage(4)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="page5" style="background-image:url('image5.jpg')">
+<div class="overlay"></div>
+<div class="year">2025</div>
+<div class="content">
+<div class="floating">We changed. We grew. But we chose each other again.</div>
+<button onclick="nextPage(5)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page hidden" id="page6" style="background-image:url('image6.jpg')">
+<div class="overlay"></div>
+<div class="year">2026</div>
+<div class="content">
+<div class="floating">Today, I don’t just love you. I choose you.</div>
+<button onclick="nextPage(6)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 7 FINAL -->
+<div class="page hidden" id="page7" style="background-image:url('image7.jpg')">
+<div class="overlay"></div>
+<div class="year">Forever</div>
+<div class="content" id="finalContent">
+<div class="floating">After all these memories… Will you stay with me forever?</div>
+<br>
+<button id="yesBtn" onclick="yesClick()">YES 💖</button>
+<button id="noBtn" onclick="noClick()">NO 🙄</button>
+</div>
+</div>
+
+<script>
+function nextPage(num){
+  document.getElementById("page"+num).classList.add("hidden");
+  document.getElementById("page"+(num+1)).classList.remove("hidden");
+}
+
+function noClick(){
+  alert("⚠️ You are in the wrong direction.");
+  document.getElementById("noBtn").style.display="none";
+}
+
+function yesClick(){
+  document.getElementById("finalContent").innerHTML = `
+    <div class="floating">
+      You just made the best decision of your life 💖<br><br>
+      I promise to protect your heart,<br>
+      annoy you forever,<br>
+      and stay beside you no matter what.<br><br>
+      Forever starts now.
+    </div>
+  `;
+}
+
+function createRose(){
+  const rose=document.createElement("div");
+  rose.classList.add("rose");
+  rose.innerHTML="🌹";
+  rose.style.left=Math.random()*100+"vw";
+  rose.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(rose);
+  setTimeout(()=>{rose.remove();},8000);
+}
+
+setInterval(createRose,500);
+</script>
+
+</body>
+</html>
